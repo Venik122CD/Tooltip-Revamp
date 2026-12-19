@@ -742,5 +742,19 @@
   "tooltiprevamp.description.minecraft.wooden_shovel": "A tool made for digging.",
   "tooltiprevamp.description.minecraft.wooden_sword": "A weapon made for close combat.",
   "tooltiprevamp.description.minecraft.yellow_bed": "Lets you sleep and set your spawn.",
-  "tooltiprevamp.message.discovered": "New item use discovered!"
+  "tooltiprevamp.message.discovered": "New item use discovered!",
+  "tooltiprevamp.description.generic.food": "A food item that restores hunger when eaten.",
+  "tooltiprevamp.description.generic.armor": "Provides protection when worn.",
+  "tooltiprevamp.description.generic.tool": "A tool whose block-breaking properties depend on the item.",
+  "tooltiprevamp.description.generic.potion": "A potion item with effects shown above.",
+  "tooltiprevamp.description.generic.block": "A placeable block added by a mod.",
+  "tooltiprevamp.description.generic.other": "An item added by a mod.",
+  "tooltiprevamp.action.modded.food.consume": "Can be eaten to restore hunger",
+  "tooltiprevamp.action.modded.armor.equip": "Provides protection when worn",
+  "tooltiprevamp.action.modded.tool.break": "Can be used to break modded blocks",
+  "tooltiprevamp.action.modded.potion.drink": "Can be consumed to apply its effects",
+  "tooltiprevamp.action.modded.block.place": "Can be placed in the world",
+  "tooltiprevamp.action.modded.block.interact": "Can interact with modded blocks",
+  "tooltiprevamp.action.modded.entity.interact": "Can interact with modded creatures",
+  "tooltiprevamp.action.modded.entity.attack": "Can be used against modded creatures"
 }

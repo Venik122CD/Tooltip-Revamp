@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "component": "item",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.entity.attack",
+  "order": 100,
+  "trigger": {
+    "type": "attack",
+    "modded_entities": true
+  }
+}

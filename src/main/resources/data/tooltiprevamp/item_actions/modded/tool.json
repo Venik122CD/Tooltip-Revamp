@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "component": "tool",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.tool.break",
+  "order": 100,
+  "trigger": {
+    "type": "break_block",
+    "modded_blocks": true
+  }
+}

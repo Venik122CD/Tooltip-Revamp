@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "component": "food",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.food.consume",
+  "order": 100,
+  "trigger": {
+    "type": "consume"
+  }
+}

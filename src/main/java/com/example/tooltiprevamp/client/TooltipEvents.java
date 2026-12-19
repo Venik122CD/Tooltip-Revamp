@@ -3,6 +3,7 @@ package com.example.tooltiprevamp.client;
 import com.example.tooltiprevamp.ClientConfig;
 import com.example.tooltiprevamp.data.ActionRegistry;
 import com.example.tooltiprevamp.data.ItemAction;
+import com.example.tooltiprevamp.data.ModdedContent;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -79,6 +80,14 @@ public final class TooltipEvents {
                 if (lang.has(key)) return Component.translatable(key);
             }
         }
-        return lang.has(base) ? Component.translatable(base) : null;
+        if (lang.has(base)) return Component.translatable(base);
+        if (!ModdedContent.isModdedItem(stack)) return null;
+
+        if (ModdedContent.hasComponent(stack, "food")) return Component.translatable("tooltiprevamp.description.generic.food");
+        if (ModdedContent.hasComponent(stack, "armor")) return Component.translatable("tooltiprevamp.description.generic.armor");
+        if (ModdedContent.hasComponent(stack, "tool")) return Component.translatable("tooltiprevamp.description.generic.tool");
+        if (ModdedContent.hasComponent(stack, "potion")) return Component.translatable("tooltiprevamp.description.generic.potion");
+        if (ModdedContent.hasComponent(stack, "block")) return Component.translatable("tooltiprevamp.description.generic.block");
+        return Component.translatable("tooltiprevamp.description.generic.other");
     }
 }

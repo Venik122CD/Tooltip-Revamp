@@ -57,6 +57,8 @@ public final class Trigger {
     private boolean ingredient;
     private boolean held;
     private boolean anyTool;
+    private boolean moddedBlocks;
+    private boolean moddedEntities;
     private double radius = 16.0;
     private String side = "left";
 
@@ -112,6 +114,8 @@ public final class Trigger {
         t.ingredient = GsonHelper.getAsBoolean(json, "ingredient", false);
         t.held = GsonHelper.getAsBoolean(json, "held", false);
         t.anyTool = GsonHelper.getAsBoolean(json, "any_tool", false);
+        t.moddedBlocks = GsonHelper.getAsBoolean(json, "modded_blocks", false);
+        t.moddedEntities = GsonHelper.getAsBoolean(json, "modded_entities", false);
         t.radius = GsonHelper.getAsFloat(json, "radius", 16.0F);
         t.side = GsonHelper.getAsString(json, "side", "left");
 
@@ -130,7 +134,8 @@ public final class Trigger {
     }
 
     public boolean blockMatches(BlockState state) {
-        if (blocks.isEmpty()) return true;
+        if (moddedBlocks && ModdedContent.isModdedBlock(state)) return true;
+        if (blocks.isEmpty()) return !moddedBlocks;
         for (BlockMatcher m : blocks) {
             if (m.test(state)) return true;
         }
@@ -156,7 +161,8 @@ public final class Trigger {
     }
 
     public boolean matchesEntity(Entity entity) {
-        if (entities.isEmpty()) return true;
+        if (moddedEntities && ModdedContent.isModdedEntity(entity)) return true;
+        if (entities.isEmpty()) return !moddedEntities;
         for (EntityMatcher m : entities) {
             if (m.test(entity)) return true;
         }

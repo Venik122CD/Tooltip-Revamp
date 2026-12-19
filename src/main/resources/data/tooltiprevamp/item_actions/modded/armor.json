@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "component": "armor",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.armor.equip",
+  "order": 100,
+  "trigger": {
+    "type": "equipped",
+    "slot": "armor"
+  }
+}

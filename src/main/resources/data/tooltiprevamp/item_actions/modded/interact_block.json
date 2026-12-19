@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "component": "item",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.block.interact",
+  "order": 100,
+  "trigger": {
+    "type": "interact_block",
+    "held": true,
+    "modded_blocks": true
+  }
+}

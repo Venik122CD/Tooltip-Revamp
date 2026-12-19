@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "component": "potion",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.potion.brew",
+  "order": 100,
+  "trigger": {
+    "type": "brew",
+    "results": [
+      {
+        "component": "potion",
+        "modded": true
+      }
+    ]
+  }
+}

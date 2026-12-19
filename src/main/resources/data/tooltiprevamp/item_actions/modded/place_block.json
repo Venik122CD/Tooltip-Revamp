@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "component": "item",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.block.place",
+  "order": 100,
+  "trigger": {
+    "type": "place_block",
+    "modded_blocks": true
+  }
+}

@@ -71,3 +71,12 @@ Text formatting:
 - `use_on_block` — right-clicking a block with the item; supports `blocks`.
 - `item_ability` — item abilities such as `axe_strip`, `axe_scrape`, `axe_wax_off`, `shovel_flatten`, and `hoe_till`. Triggers only when the block actually changes.
 - `disable_shield` — hitting a player or mob that is actively blocking with a shield (for axes).
+
+
+## Mod Compatibility
+
+Tooltip Revamp uses registry namespaces and vanilla item components instead of hard dependencies on individual content mods. The same compatibility layer works with the listed modpack, other NeoForge mods, and future additions without loading their APIs.
+
+Generic descriptions are provided for modded food, armor, tools, potions, placeable blocks, and other items. Discoverable actions track eating, equipping, tool use on modded blocks, block placement and interaction, and interactions or attacks involving modded creatures.
+
+Mods that only provide libraries, rendering, UI, world generation, performance improvements, or recipe viewers do not need item-specific integrations unless they add gameplay content themselves. Mod-specific descriptions can override the generic fallback by adding the usual `tooltiprevamp.description.<namespace>.<item_path>` translation key.

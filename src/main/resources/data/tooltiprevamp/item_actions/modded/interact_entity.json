@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "component": "item",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.entity.interact",
+  "order": 100,
+  "trigger": {
+    "type": "use_on_entity",
+    "modded_entities": true
+  }
+}

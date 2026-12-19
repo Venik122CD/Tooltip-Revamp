@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "component": "potion",
+      "modded": true
+    }
+  ],
+  "text": "tooltiprevamp.action.modded.potion.drink",
+  "order": 100,
+  "trigger": {
+    "type": "consume"
+  }
+}

@@ -742,5 +742,19 @@
   "tooltiprevamp.description.minecraft.wooden_shovel": "Инструмент для копания.",
   "tooltiprevamp.description.minecraft.wooden_sword": "Оружие для ближнего боя.",
   "tooltiprevamp.description.minecraft.yellow_bed": "Позволяет спать и задаёт точку возрождения.",
-  "tooltiprevamp.message.discovered": "Открыто новое применение предмета!"
+  "tooltiprevamp.message.discovered": "Открыто новое применение предмета!",
+  "tooltiprevamp.description.generic.food": "Еда, которую можно съесть, чтобы восстановить голод.",
+  "tooltiprevamp.description.generic.armor": "Защищает владельца, когда надета.",
+  "tooltiprevamp.description.generic.tool": "Инструмент; его свойства при добыче зависят от самого предмета.",
+  "tooltiprevamp.description.generic.potion": "Зелье с эффектами, указанными выше.",
+  "tooltiprevamp.description.generic.block": "Блок, добавленный модом.",
+  "tooltiprevamp.description.generic.other": "Предмет, добавленный модом.",
+  "tooltiprevamp.action.modded.food.consume": "Можно съесть, чтобы восстановить голод",
+  "tooltiprevamp.action.modded.armor.equip": "Защищает, когда надета",
+  "tooltiprevamp.action.modded.tool.break": "Используется для добычи блоков из модов",
+  "tooltiprevamp.action.modded.potion.drink": "Можно выпить, чтобы получить эффекты",
+  "tooltiprevamp.action.modded.block.place": "Можно разместить в мире",
+  "tooltiprevamp.action.modded.block.interact": "Можно использовать на блоках из модов",
+  "tooltiprevamp.action.modded.entity.interact": "Можно взаимодействовать с существами из модов",
+  "tooltiprevamp.action.modded.entity.attack": "Можно использовать против существ из модов"
 }
