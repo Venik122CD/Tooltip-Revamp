@@ -756,5 +756,9 @@
   "tooltiprevamp.action.modded.block.place": "Можно разместить в мире",
   "tooltiprevamp.action.modded.block.interact": "Можно использовать на блоках из модов",
   "tooltiprevamp.action.modded.entity.interact": "Можно взаимодействовать с существами из модов",
-  "tooltiprevamp.action.modded.entity.attack": "Можно использовать против существ из модов"
+  "tooltiprevamp.action.modded.entity.attack": "Можно использовать против существ из модов",
+  "tooltiprevamp.action.modded.item.craft": "Можно создать по рецептам соответствующего мода",
+  "tooltiprevamp.action.modded.item.smelt": "Можно получить переплавкой",
+  "tooltiprevamp.action.modded.potion.brew": "Можно сварить в варочной стойке",
+  "tooltiprevamp.action.modded.item.anvil": "Можно чинить и объединять на наковальне"
 }

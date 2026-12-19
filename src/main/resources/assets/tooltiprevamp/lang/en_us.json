@@ -756,5 +756,9 @@
   "tooltiprevamp.action.modded.block.place": "Can be placed in the world",
   "tooltiprevamp.action.modded.block.interact": "Can interact with modded blocks",
   "tooltiprevamp.action.modded.entity.interact": "Can interact with modded creatures",
-  "tooltiprevamp.action.modded.entity.attack": "Can be used against modded creatures"
+  "tooltiprevamp.action.modded.entity.attack": "Can be used against modded creatures",
+  "tooltiprevamp.action.modded.item.craft": "Can be crafted using its mod's recipes",
+  "tooltiprevamp.action.modded.item.smelt": "Can be obtained by smelting",
+  "tooltiprevamp.action.modded.potion.brew": "Can be brewed in a Brewing Stand",
+  "tooltiprevamp.action.modded.item.anvil": "Can be repaired or combined in an Anvil"
 }
