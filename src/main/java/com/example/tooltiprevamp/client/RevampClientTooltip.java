@@ -102,9 +102,11 @@ public class RevampClientTooltip implements ClientTooltipComponent {
         boolean hasActions = !data.actions().isEmpty();
         boolean showActions = hasActions && isActionKeyDown();
 
-        List<FormattedCharSequence> desc = new ArrayList<>();
+        List<List<Tok>> desc = new ArrayList<>();
+        boolean descriptionKnown = data.actions().isEmpty()
+                || data.actions().stream().anyMatch(action -> ClientDiscoveries.has(action.id()));
         if (data.description() != null) {
-            desc.addAll(font.split(data.description(), data.maxLineWidth()));
+            desc.addAll(wrap(font, ActionText.parse(data.description().getString()), data.maxLineWidth()));
         }
         List<FormattedCharSequence> body = new ArrayList<>();
         for (Component line : data.bodyLines()) {
@@ -124,14 +126,14 @@ public class RevampClientTooltip implements ClientTooltipComponent {
         }
 
         int titleBoxW = titleW + TITLE_PAD_X * 2 + 2;
-        int baseW = Math.max(maxWidth(font, desc), maxWidth(font, body));
+        int baseW = Math.max(maxTokenWidth(desc), maxWidth(font, body));
         int actionW = hasActions
                 ? Math.min(Math.max(Math.max(baseW, titleBoxW), MIN_ACTION_W), MAX_ACTION_W)
                 : 0;
         int contentW = Math.max(Math.max(baseW, titleBoxW), actionW);
 
         List<List<Row>> sections = new ArrayList<>();
-        if (!desc.isEmpty()) sections.add(List.of(textRow(desc)));
+        if (!desc.isEmpty()) sections.add(List.of(descriptionRow(desc, descriptionKnown)));
         if (showActions) {
             sections.add(actionRows(font, actionW));
         } else if (!body.isEmpty()) {
@@ -168,6 +170,44 @@ public class RevampClientTooltip implements ClientTooltipComponent {
                 g.drawString(f, line, x + (w - f.width(line)) / 2, y + i * LINE_H, 0xFFFFFFFF, true);
             }
         });
+    }
+
+    private static int maxTokenWidth(List<List<Tok>> lines) {
+        int max = 0;
+        for (List<Tok> line : lines) max = Math.max(max, tokenLineWidth(line));
+        return max;
+    }
+
+    private static int tokenLineWidth(List<Tok> line) {
+        int width = 0;
+        for (Tok token : line) width += token.fullW;
+        return width;
+    }
+
+    private static Row descriptionRow(List<List<Tok>> lines, boolean known) {
+        return new Row(lines.size() * LINE_H, (g, f, x, y, w) -> {
+            for (int i = 0; i < lines.size(); i++) {
+                List<Tok> line = lines.get(i);
+                drawTokens(g, f, x + (w - tokenLineWidth(line)) / 2, y + i * LINE_H, line, known, COLOR_DESC);
+            }
+        });
+    }
+
+    private static void drawTokens(GuiGraphics g, Font f, int x, int y, List<Tok> line, boolean known, int plainColor) {
+        int tx = x;
+        for (int ti = 0; ti < line.size(); ti++) {
+            Tok token = line.get(ti);
+            if (token.hidden && !known) {
+                boolean merge = ti + 1 < line.size()
+                        && line.get(ti + 1).hidden
+                        && line.get(ti + 1).highlight == token.highlight;
+                int width = merge ? token.fullW : token.wordW;
+                g.fill(tx, y, tx + width, y + 8, token.highlight ? COLOR_HIGHLIGHT : COLOR_BAR);
+            } else {
+                g.drawString(f, token.word, tx, y, token.highlight ? COLOR_HIGHLIGHT : plainColor, true);
+            }
+            tx += token.fullW;
+        }
     }
 
     private static Row dividerRow() {
@@ -244,22 +284,7 @@ public class RevampClientTooltip implements ClientTooltipComponent {
         for (int li = 0; li < lines.size(); li++) {
             int ty = y + li * LINE_H;
             if (li == 0) g.drawString(f, "\u2022", x, ty, COLOR_BULLET, false);
-
-            int tx = x + BULLET_INDENT;
-            List<Tok> line = lines.get(li);
-            for (int ti = 0; ti < line.size(); ti++) {
-                Tok t = line.get(ti);
-                if (t.hidden && !known) {
-                    boolean merge = ti + 1 < line.size()
-                            && line.get(ti + 1).hidden
-                            && line.get(ti + 1).highlight == t.highlight;
-                    int bw = merge ? t.fullW : t.wordW;
-                    g.fill(tx, ty, tx + bw, ty + 8, t.highlight ? COLOR_HIGHLIGHT : COLOR_BAR);
-                } else {
-                    g.drawString(f, t.word, tx, ty, t.highlight ? COLOR_HIGHLIGHT : COLOR_TEXT, true);
-                }
-                tx += t.fullW;
-            }
+            drawTokens(g, f, x + BULLET_INDENT, ty, lines.get(li), known, COLOR_TEXT);
         }
     }
 
